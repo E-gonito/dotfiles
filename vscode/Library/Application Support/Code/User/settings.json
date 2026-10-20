@@ -38,7 +38,7 @@
 	"vim.useSystemClipboard": true,
 	"gitlens.currentLine.enabled": false,
 	"errorLens.enabled": true,
-	"workbench.colorTheme": "Night Owl Light",
+	"workbench.colorTheme": "One Monokai",
 	"github.copilot.chat.agent.currentEditorContext.enabled": false,
 	"github.copilot.chat.backgroundAgent.enabled": false,
 	"github.copilot.chat.claudeAgent.enabled": false,

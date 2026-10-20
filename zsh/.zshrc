@@ -269,3 +269,5 @@ openhands() {
     -v ~/projects:/projects \
     ghcr.io/openhands/agent-canvas:latest
 }
+. "$HOME/.cargo/env"
+export PATH="/opt/homebrew/opt/rustup/bin:$PATH"

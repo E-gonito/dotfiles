@@ -1,4 +1,6 @@
+akamud.vscode-theme-onedark
 anthropic.claude-code
+azemoh.one-monokai
 biomejs.biome
 bradlc.vscode-tailwindcss
 dbaeumer.vscode-eslint
@@ -25,6 +27,7 @@ rvest.vs-code-prettier-eslint
 sdras.night-owl
 shd101wyy.markdown-preview-enhanced
 tailscale.vscode-tailscale
+teabyii.ayu
 tomoki1207.pdf
 usernamehw.errorlens
 vscodevim.vim

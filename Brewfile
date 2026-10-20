@@ -7,14 +7,18 @@ brew "autoconf"
 brew "bdw-gc"
 # Toolchain of the web
 brew "biome"
+# Cloudflare Tunnel client (formerly Argo Tunnel)
+brew "cloudflared"
 # Cross-platform make
 brew "cmake"
 # Apjanke's fork of the classic cowsay project
 brew "cowsay"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
+# Cryptographic recipes and primitives for Python
+brew "cryptography"
 # JPEG image codec that aids compression and decompression
 brew "jpeg-turbo"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3", link: true
 # Image format providing lossless and lossy compression for web images
 brew "webp"
 # OFFIS DICOM toolkit command-line utilities
@@ -71,12 +75,16 @@ brew "overmind"
 brew "poppler"
 # Object-relational database system
 brew "postgresql@16", restart_service: :changed
-# Safe, concurrent, practical language
-brew "rust"
+# Rust toolchain installer
+brew "rustup"
+# Display and control your Android device
+brew "scrcpy"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
 # Open source continuous file synchronization application
-brew "syncthing", restart_service: :changed
+brew "syncthing"
+# Build, bundle & ship your Rust WASM application to the web
+brew "trunk"
 # Image processing library
 brew "vips"
 # Terminal based YouTube player and downloader
@@ -85,10 +93,14 @@ brew "yewtube"
 brew "zoxide"
 # Tetris in your terminal
 brew "samtay/tui/tetris", trusted: true
+# Android SDK component
+cask "android-platform-tools"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # GUI companion app for Homebrew
 cask "cork"
+# Encryption software
+cask "crypter"
 # Game of dungeon exploration, combat and magic
 cask "dungeon-crawl-stone-soup-console"
 # Terminal emulator as alternative to Apple's Terminal app
@@ -99,7 +111,11 @@ cask "maccy"
 cask "stats"
 # Multi-platform VNC client and server
 cask "tigervnc"
+# Free DICOM viewer for displaying and analyzing medical images
+cask "weasis"
+vscode "akamud.vscode-theme-onedark"
 vscode "anthropic.claude-code"
+vscode "azemoh.one-monokai"
 vscode "biomejs.biome"
 vscode "bradlc.vscode-tailwindcss"
 vscode "dbaeumer.vscode-eslint"
@@ -126,14 +142,18 @@ vscode "rvest.vs-code-prettier-eslint"
 vscode "sdras.night-owl"
 vscode "shd101wyy.markdown-preview-enhanced"
 vscode "tailscale.vscode-tailscale"
+vscode "teabyii.ayu"
 vscode "tomoki1207.pdf"
 vscode "usernamehw.errorlens"
 vscode "vscodevim.vim"
 cargo "rustlings"
+uv "graphifyy"
 uv "headroom-ai[code,proxy]"
 uv "koedeck", source: "git+https://github.com/E-gonito/koedeck.git"
+npm "@expo/ngrok"
 npm "9router"
 npm "better-sqlite3"
 npm "corepack"
+npm "eas-cli"
 npm "sql.js"
 npm "systray2"
