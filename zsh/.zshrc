@@ -271,3 +271,17 @@ openhands() {
 }
 . "$HOME/.cargo/env"
 export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+
+# Install private packages using the package-read token saved in macOS Keychain.
+bun-private-install() (
+  local package_token
+  package_token="$(/usr/bin/security find-generic-password -a "$USER" -s github-packages-read -w)" || {
+    print -u2 "Could not load github-packages-read from Keychain."
+    return 1
+  }
+  if [[ -z "$package_token" ]]; then
+    print -u2 "The package token in Keychain is empty."
+    return 1
+  fi
+  GH_TOKEN="$package_token" command bun install "$@"
+)

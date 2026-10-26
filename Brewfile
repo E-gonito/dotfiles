@@ -13,12 +13,12 @@ brew "cloudflared"
 brew "cmake"
 # Apjanke's fork of the classic cowsay project
 brew "cowsay"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Cryptographic recipes and primitives for Python
 brew "cryptography"
 # JPEG image codec that aids compression and decompression
 brew "jpeg-turbo"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Image format providing lossless and lossy compression for web images
 brew "webp"
 # OFFIS DICOM toolkit command-line utilities
@@ -146,6 +146,7 @@ vscode "teabyii.ayu"
 vscode "tomoki1207.pdf"
 vscode "usernamehw.errorlens"
 vscode "vscodevim.vim"
+vscode "zhuangtongfa.material-theme"
 cargo "rustlings"
 uv "graphifyy"
 uv "headroom-ai[code,proxy]"

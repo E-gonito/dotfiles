@@ -31,3 +31,4 @@ teabyii.ayu
 tomoki1207.pdf
 usernamehw.errorlens
 vscodevim.vim
+zhuangtongfa.material-theme

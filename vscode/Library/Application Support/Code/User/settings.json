@@ -38,7 +38,7 @@
 	"vim.useSystemClipboard": true,
 	"gitlens.currentLine.enabled": false,
 	"errorLens.enabled": true,
-	"workbench.colorTheme": "One Monokai",
+	"workbench.colorTheme": "One Dark Pro Night Flat",
 	"github.copilot.chat.agent.currentEditorContext.enabled": false,
 	"github.copilot.chat.backgroundAgent.enabled": false,
 	"github.copilot.chat.claudeAgent.enabled": false,
@@ -73,5 +73,32 @@
 	"editor.defaultFormatter": "biomejs.biome",
 	// 5. vscode-oct-viewer extension
 	"e2eFileReader.crystalEyePath": "/Users/macbookm1/.local/bin/crystal-eye",
-	"claudeCode.preferredLocation": "panel"
+	"claudeCode.preferredLocation": "panel",
+	// 6. Git history graphs
+	// Built-in Source Control Graph (Source Control sidebar)
+	"scm.graph.badges": "all",
+	"scm.graph.pageSize": 100,
+	// GitLens Commit Graph
+	"gitlens.graph.commitOrdering": "topo",
+	"gitlens.graph.lanes.density": "expanded",
+	"gitlens.graph.showRemoteNames": true,
+	"gitlens.graph.refs.maxInline": 3,
+	"gitlens.graph.changesColumn.enabled": true,
+	"gitlens.graph.minimap.defaultVisibility": "always",
+	"gitlens.graph.minimap.additionalTypes": [
+		"localBranches",
+		"remoteBranches",
+		"pullRequests",
+		"stashes",
+		"tags",
+		"worktree"
+	],
+	"gitlens.graph.scrollMarkers.additionalTypes": [
+		"localBranches",
+		"remoteBranches",
+		"pullRequests",
+		"stashes",
+		"tags",
+		"wip"
+	]
 }
