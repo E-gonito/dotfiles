@@ -225,6 +225,10 @@ alias nx="bunx" # Replaces npx
 alias nd="bun dev"
 export PATH="$HOME/.local/bin:$PATH"
 
+# Homebrew ahead of /usr/bin: Xcode/CLT removed, so Apple's /usr/bin/git is a stub.
+# Placed before mise so mise's python/node still take precedence.
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
 # mise
 eval "$(mise activate zsh)"
 
@@ -238,7 +242,6 @@ alias shutdown='brew services stop postgresql@16 && sudo shutdown -h now'
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/macbookm1/.lmstudio/bin"
 # End of LM Studio CLI section
 
 alias crawl="/Applications/Dungeon\ Crawl\ Stone\ Soup\ -\ Console.app/Contents/Resources/crawl"

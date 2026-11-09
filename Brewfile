@@ -3,6 +3,8 @@ tap "samtay/tui"
 brew "asciiquarium"
 # Automatic configure script builder
 brew "autoconf"
+# Official Amazon AWS command-line interface
+brew "awscli"
 # Garbage collector for C and C++
 brew "bdw-gc"
 # Toolchain of the web
@@ -17,8 +19,6 @@ brew "cowsay"
 brew "cryptography"
 # JPEG image codec that aids compression and decompression
 brew "jpeg-turbo"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Image format providing lossless and lossy compression for web images
 brew "webp"
 # OFFIS DICOM toolkit command-line utilities
@@ -67,6 +67,8 @@ brew "mpv"
 brew "ninja"
 # Port scanning utility for large networks
 brew "nmap"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Terminal multiplexer
 brew "tmux"
 # Process manager for Procfile-based applications and tmux
@@ -99,7 +101,6 @@ cask "android-platform-tools"
 cask "codex"
 # GUI companion app for Homebrew
 cask "cork"
-# Encryption software
 cask "crypter"
 # Game of dungeon exploration, combat and magic
 cask "dungeon-crawl-stone-soup-console"
@@ -158,3 +159,5 @@ npm "corepack"
 npm "eas-cli"
 npm "sql.js"
 npm "systray2"
+npm "typescript-language-server"
+npm "typescript"

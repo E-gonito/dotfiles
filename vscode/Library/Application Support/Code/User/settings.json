@@ -100,5 +100,8 @@
 		"stashes",
 		"tags",
 		"wip"
-	]
+	],
+	"markdown-preview-enhanced.enablePreviewZenMode": false,
+	"gitlens.graph.details.location": "auto",
+	"extensions.autoUpdateDelay": 168
 }
