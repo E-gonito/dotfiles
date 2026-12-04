@@ -1,0 +1,41 @@
+---
+name: preparing-a-pull-request
+description: Use when implementation is finished and a pull request is about to be opened, when asked to open, raise or draft a PR, or when the loop gate hook blocks PR creation or reports a large amount of unverified code.
+---
+
+# Preparing a pull request
+
+## Overview
+
+The agent writes code faster than the user can read it. Before a PR, the user needs to know how hard to look, and has to show they understand what is being merged.
+
+`~/.claude/hooks/loop_gate.py` enforces the mechanical part: checks passed after the last edit, a review ran, and the PR body has its four slots. This skill covers what the hook cannot judge.
+
+## Steps
+
+1. **Checks and review.** Run the repo's checks on their own, with no pipe, `|| true` or trailing command hiding the exit status. Review the whole branch diff against its base with `/code-review` or `superpowers:requesting-code-review`, run from the repo's directory. Stop after three review-and-fix rounds: a fourth means the approach is in question, so ask the user.
+
+2. **Name the risk tier**, in your reply and in the PR body's risk slot.
+
+   | Tier | When | The user should |
+   |---|---|---|
+   | Low | Reversible, small blast radius: docs, copy, additive code behind a flag | Skim |
+   | Medium | An ordinary behaviour change that a revert undoes | Read the diff |
+   | High | Anything a revert does not undo (data migration, deletion, messages sent, published API), or auth, billing, CI, patient data, released regulated behaviour | Read the diff and the explainer, then try to break it |
+
+   Regulated or patient-facing product repos are High unless the change is docs only.
+
+3. **Explainer, for Medium and High.** Write one self-contained HTML file outside the repo's tracked files: the real diff with margin notes tagged blocking, risk or nit; a diagram of the data or control flow that changed; and what breaks if the change is wrong. Give the user its path. Skip it for Low.
+
+4. **Understanding check.** Ask the user: "What would the checks miss? Answer in your own words before you read my view." Ask it with no candidate answers attached, and keep your own view out of that message. Their reply goes into the PR body word for word. Gaps you see that they did not mention go on a separate line starting `Agent adds:`, written after they have answered. If the user is away, leave the slot empty and report it as the one thing outstanding. If they cannot answer, offer the explainer or `/guideme` on the part they are unsure of, and leave the PR unopened.
+
+5. **PR body.** Use the repo's PR template when it has one and keep its headings.
+
+   | Slot | No template | Templated repo |
+   |---|---|---|
+   | Testing | `## Testing` | the template's `## Verification` |
+   | Risk | `## Risk`, with the tier | the template's `## Impact assessment`, at least one box ticked |
+   | Revert | `## How to revert` | a `Revert:` line inside Verification |
+   | What the checks would miss | `## What the checks would miss` | a `Checks would miss:` line inside Verification |
+
+6. **Retro.** If the same finding or review comment has now come up twice, propose the lint rule, test or `CLAUDE.md` line that would catch it next time. Ask before adding it.
