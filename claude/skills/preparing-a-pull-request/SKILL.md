@@ -15,11 +15,17 @@ The agent writes code faster than the user can read it. Before a PR, the user ne
 
 1. **Checks and review.** Run the repo's checks on their own, with no pipe, `|| true` or trailing command hiding the exit status. Review the whole branch diff against its base with `/code-review` or `superpowers:requesting-code-review`, run from the repo's directory. Stop after three review-and-fix rounds: a fourth means the approach is in question, so ask the user.
 
-   **Second reader (Codex).** Alongside your own review, start one Codex review of the same branch diff, so the code is read by a model that does not share your blind spots.
-   - In T3 Code: `delegate_task` with provider `codex`, role `review`. Elsewhere: `codex exec -s read-only "<brief>"` from the repo's directory. If neither is available, say so in one line and carry on.
+   **Second reader.** Alongside your own review, start one more review of the same branch diff by a different model, so the code is read by something that does not share your blind spots. Which reader depends on whose repo it is, because the Codex login on this machine is the work account:
+   - **Work repos: Astra on the work Codex account.** In T3 Code: `delegate_task` with provider `codex`, model `gpt-6.2-astra` (or the newest Astra model on offer), role `review`. Elsewhere: `codex exec -s read-only "<brief>"` from the repo's directory. **Only after the user has said that repo may go to Codex**: ask once per repo, and never send patient data or confidential code without that yes.
+   - **Personal repos: Claude on the personal account, never the work Codex.** In T3 Code: `delegate_task` with provider instance `claudeAgent_personal`, role `review`, and a different model from your own (Opus if you are Fable, Fable if you are Opus). Tell the user this is a weaker second read than Astra, since it is the same model family as you.
+   - If you cannot tell whether a repo is work or personal, ask. If the reader is not available, say so in one line and carry on. Skip the second reader for a Low tier change that is docs only.
    - The brief is the repo path, the diff command, and what the change is for. Give it none of your findings or reasoning. Tell it: read-only, no edits or commits; prove each finding by running something where it can; report `file:line`, severity, the input that shows it, and whether it reproduced it.
-   - Do not wait idle for it: carry on with steps 2 and 3. Before the fix round, merge its findings with yours and tell the user which came from which reader. Confirm a Codex finding yourself before you fix it or put it in the PR.
-   - **Do not send work repos, or any repo with patient data or confidential code, to Codex unless the user has said that repo may go to it.** Ask once per repo. Skip it for a Low tier change that is docs only.
+   - Do not wait idle for it: carry on with steps 2 and 3. Before the fix round, merge its findings with yours and tell the user which came from which reader. Confirm a second-reader finding yourself before you fix it or put it in the PR.
+   - **Sort its findings before anyone acts on them.** A reviewer asked to find problems always finds some, and a second reader tends to report a rare edge case with the same weight as a real bug. Its severity labels are a claim, not a verdict. For each finding, ask: does it happen with input this code actually receives, and what is the harm if it does? Then sort into three groups and show the user all three:
+     - **Fix now**: reachable in normal use, or the harm is serious (data loss, a security hole, a wrong result nobody would notice).
+     - **Note**: real but rare or low harm. It goes in the PR's `Agent adds:` line, unfixed.
+     - **Dismissed**: cannot happen here, out of scope for this change, or a matter of taste. Give the reason in one line.
+     Never fix a finding only because the second reader called it a must. Never drop one silently either: the user sees the Dismissed list and can overrule it.
 
 2. **Name the risk tier**, in your reply and in the PR body's risk slot.
 
@@ -33,7 +39,7 @@ The agent writes code faster than the user can read it. Before a PR, the user ne
 
 3. **Explainer, for Medium and High.** Write one self-contained HTML file outside the repo's tracked files: the real diff with margin notes tagged blocking, risk or nit; a diagram of the data or control flow that changed; and what breaks if the change is wrong. Give the user its path. Skip it for Low.
 
-4. **Understanding check.** Ask the user: "What would the checks miss? Answer in your own words before you read my view." Ask it with no candidate answers attached, and keep your own view out of that message. Show the frame below with the question, every time, exactly as written: it gives the user questions to ask themselves, never answers, so do not fill in any row for this PR. Their reply goes into the PR body word for word. Gaps you see that they did not mention go on a separate line starting `Agent adds:`, written after they have answered; include the gaps the Codex review found, marked `(Codex)`. If the user is away, leave the slot empty and report it as the one thing outstanding. If they cannot answer, offer the explainer or `/guideme` on the part they are unsure of, and leave the PR unopened.
+4. **Understanding check.** Ask the user: "What would the checks miss? Answer in your own words before you read my view." Ask it with no candidate answers attached, and keep your own view out of that message. Show the frame below with the question, every time, exactly as written: it gives the user questions to ask themselves, never answers, so do not fill in any row for this PR. Their reply goes into the PR body word for word. Gaps you see that they did not mention go on a separate line starting `Agent adds:`, written after they have answered; include the gaps the second reader found, marked with its name, for example `(Astra)`. If the user is away, leave the slot empty and report it as the one thing outstanding. If they cannot answer, offer the explainer or `/guideme` on the part they are unsure of, and leave the PR unopened.
 
    The frame to show:
 
