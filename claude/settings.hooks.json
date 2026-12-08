@@ -52,6 +52,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/work_notes.py\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -60,6 +69,15 @@
           {
             "type": "command",
             "command": "python3 \"$HOME/.claude/hooks/loop_gate.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/work_notes.py\"",
             "timeout": 5
           }
         ]

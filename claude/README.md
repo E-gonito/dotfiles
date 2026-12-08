@@ -9,7 +9,8 @@ skipped when coding with Claude Code.
 |---|---|
 | `hooks/guard.py` | Blocks reads of credential files and asks for approval before destructive commands (recursive delete, push, commit, `eval`, anything it cannot parse). |
 | `hooks/loop_gate.py` | The loop gate, described below. |
-| `hooks/test_guard.py`, `hooks/test_loop_gate.py` | Self-tests. Each runs its hook as a real subprocess. |
+| `hooks/work_notes.py` | Work notes: one small Markdown file per thread of work, handed back at session start and after a compaction. |
+| `hooks/test_guard.py`, `hooks/test_loop_gate.py`, `hooks/test_work_notes.py` | Self-tests. Each runs its hook as a real subprocess. |
 | `skills/preparing-a-pull-request/` | Risk tier, HTML explainer and the "What would the checks miss?" question. |
 | `settings.hooks.json` | The `hooks` block to merge into `~/.claude/settings.json`. |
 | `CLAUDE.md` | Global instructions. |
@@ -44,6 +45,18 @@ The rest are reminders. Nothing stops a turn from ending.
 
 A hook can only talk to Claude, so each reminder is Claude being told to say a line.
 
+## What the work notes hook does
+
+- **One file per thread of work.** In a repo: `~/.claude/notes/<repo>/<branch>.md`.
+  Anywhere else: `~/.claude/notes/_dirs/<folder>.md`.
+- **Handed back.** At session start, on resume, after `/clear` and after a
+  compaction, Claude is given the file, its age and the rules for keeping it.
+- **Kept up to date.** Each time the conversation grows by 40,000 tokens since the
+  notes were last written, Claude is told to answer first and then rewrite the file.
+- **Kept small.** About 40 lines, rewritten in place, deleted when the work merges.
+
+A hook cannot write the file itself, so a missed update is possible.
+
 ## Install
 
 ```sh
@@ -62,6 +75,7 @@ A second profile (`CLAUDE_CONFIG_DIR`) needs the same block in its own
 ```sh
 python3 ~/.claude/hooks/test_guard.py
 python3 ~/.claude/hooks/test_loop_gate.py
+python3 ~/.claude/hooks/test_work_notes.py
 ```
 
 ## Thresholds
@@ -75,3 +89,5 @@ Set as environment variables.
 | `LOOP_GATE_CONTEXT_TOKENS` | 150000 | Context size that triggers the handoff note |
 | `LOOP_GATE_HANDWRITE_DAYS` | 7 | Days without `/guideme` before the reminder |
 | `LOOP_GATE_STATE_DIR` | `~/.claude/cache/loop-gate` | Where per-session state is kept |
+| `WORK_NOTES_STEP_TOKENS` | 40000 | Growth in tokens before Claude is told to rewrite the notes |
+| `WORK_NOTES_DIR` | `~/.claude/notes` | Where the notes files are kept |
