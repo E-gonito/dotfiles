@@ -15,6 +15,7 @@ The agent writes code faster than the user can read it. Before a PR, the user ne
 
 1. **Checks and review.** Run the repo's checks on their own, with no pipe, `|| true` or trailing command hiding the exit status. Review the whole branch diff against its base with `/code-review` or `superpowers:requesting-code-review`, run from the repo's directory. Stop after three review-and-fix rounds: a fourth means the approach is in question, so ask the user.
 
+
 2. **Name the risk tier**, in your reply and in the PR body's risk slot.
 
    | Tier | When | The user should |
@@ -27,7 +28,21 @@ The agent writes code faster than the user can read it. Before a PR, the user ne
 
 3. **Explainer, for Medium and High.** Write one self-contained HTML file outside the repo's tracked files: the real diff with margin notes tagged blocking, risk or nit; a diagram of the data or control flow that changed; and what breaks if the change is wrong. Give the user its path. Skip it for Low.
 
-4. **Understanding check.** Ask the user: "What would the checks miss? Answer in your own words before you read my view." Ask it with no candidate answers attached, and keep your own view out of that message. Their reply goes into the PR body word for word. Gaps you see that they did not mention go on a separate line starting `Agent adds:`, written after they have answered. If the user is away, leave the slot empty and report it as the one thing outstanding. If they cannot answer, offer the explainer or `/guideme` on the part they are unsure of, and leave the PR unopened.
+4. **Understanding check.** Ask the user: "What would the checks miss? Answer in your own words before you read my view." Ask it with no candidate answers attached, and keep your own view out of that message. Show the frame below with the question, every time, exactly as written: it gives the user questions to ask themselves, never answers, so do not fill in any row for this PR. Their reply goes into the PR body word for word. Gaps you see that they did not mention go on a separate line starting `Agent adds:`, written after they have answered. If the user is away, leave the slot empty and report it as the one thing outstanding. If they cannot answer, offer the explainer or `/guideme` on the part they are unsure of, and leave the PR unopened.
+
+   The frame to show:
+
+   > The checks prove it works **for these inputs**, **through this code**, **judged by what the tests looked at**, **in this place**, **for what we chose to touch**. Each bold phrase is a way the checks can be blind.
+   >
+   > | # | Ask yourself | Where to look |
+   > |---|---|---|
+   > | 1. Inputs | What real input did no test try? | How the test data is made, compared with what arrives in real use |
+   > | 2. Paths | What code did no test run? | Every `if`, `throw` and `catch` in the diff: is there a test that goes down it? |
+   > | 3. Looked at | What did the tests not look at in the result? | The `expect` lines: they check some things and ignore the rest |
+   > | 4. Place | What is different outside the test run? | Who calls this code, where it runs, and whether CI ran at all |
+   > | 5. Left out | What did we choose not to touch? | The "not done" list, and the same bug in neighbouring code |
+   >
+   > Write one line per question; two minutes is enough. "I don't know" is a valid line and a useful one: it marks where to look harder. You do not need all five. One true line is a real answer.
 
 5. **PR body.** Use the repo's PR template when it has one and keep its headings.
 
